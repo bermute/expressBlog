@@ -1,0 +1,11 @@
+@startuml
+actor Client
+
+Client -> Browser : GET /home
+Browser -> ExpressApp : 요청 수신
+ExpressApp -> Router : /home
+Router -> ViewEngine : render(index.ejs)
+ViewEngine -> Layout : main.ejs
+Layout -> ViewEngine : body 삽입
+ViewEngine -> Browser : HTML 응답
+@enduml
